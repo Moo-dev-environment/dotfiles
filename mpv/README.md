@@ -31,6 +31,16 @@ So tapping `]` three times from normal → 1.75×; `[` from there → 1.5×.
 Pitch stays natural (no chipmunk voices) because `audio-pitch-correction=yes` is
 set in `mpv.conf`.
 
+## Custom volume controls
+
+| Key | Action |
+|---|---|
+| `↑` | volume up **5 percentage points** |
+| `↓` | volume down **5 percentage points** |
+
+These replace mpv's default one-minute seeks on the up/down arrows.
+The left/right arrows still seek backward/forward by 5 seconds.
+
 ## What `mpv.conf` does (highlights)
 
 It's fully commented — open it to read each line. The important choices:
@@ -51,22 +61,24 @@ It's fully commented — open it to read each line. The important choices:
 | Key | Action |
 |---|---|
 | `Space` | play / pause |
-| `←` / `→` | seek ∓5s · `↑`/`↓` seek ∓1min |
+| `←` / `→` | seek backward / forward 5s |
 | `9` / `0` | volume down / up |
 | `m` | mute |
 | `f` | fullscreen toggle |
 | `s` | screenshot (with subtitles) · `S` without |
 | `,` / `.` | step back / forward one frame |
 | `<` / `>` | previous / next file in playlist |
-| `q` | quit (saves position) · `Q` quit without saving |
+| `q` / `Q` | quit and save position with this config |
 
-Full list: `mpv --input-keylist` or <https://mpv.io/manual/stable/#interactive-control>.
+Press `?` in mpv to see active bindings. Default bindings:
+<https://mpv.io/manual/stable/#interactive-control>.
 
 ## Customising
 
 - **Change the speed step:** edit the `0.25` values in `input.conf`.
-- **Add a binding:** append `KEY command args` to `input.conf` (see the keylist
-  for command names).
+- **Change the volume step:** edit the `5` and `-5` values in `input.conf`.
+- **Add a binding:** append `KEY command args` to `input.conf`; use
+  `mpv --input-keylist` for key names and `mpv --input-cmdlist` for commands.
 - **Lower GPU load** (older hardware): set `scale=bilinear` and `deband=no` in
   `mpv.conf`, or `vo=gpu` instead of `gpu-next`.
 
