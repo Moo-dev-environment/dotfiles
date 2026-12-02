@@ -1,6 +1,5 @@
 # Utility functions: files, dev helpers, SSH port forwarding.
 
-n()        { command nvim "${@:-.}" }
 mkcd()     { command mkdir -p -- "$1" && cd -- "$1" }
 compress() { tar -czf "${1%/}.tar.gz" "${1%/}" }
 

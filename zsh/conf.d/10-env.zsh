@@ -3,8 +3,7 @@
 export LANG="en_US.UTF-8"
 [[ $_os == macos ]] && export LC_ALL="en_US.UTF-8"
 
-if   command -v nvim &>/dev/null; then export EDITOR=nvim VISUAL=nvim
-elif command -v vim  &>/dev/null; then export EDITOR=vim  VISUAL=vim
+if command -v vim &>/dev/null; then export EDITOR=vim VISUAL=vim
 else                                    export EDITOR=vi   VISUAL=vi
 fi
 export SUDO_EDITOR="$EDITOR"

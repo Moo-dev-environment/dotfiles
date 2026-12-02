@@ -68,7 +68,6 @@ alias sz='du -sh * | sort -rh | head -20'
 
 alias reload='source ~/.zshrc && echo "✓ zshrc reloaded"'
 alias zshrc='${EDITOR} ${ZSH_CONFIG_DIR:-$HOME/GITHUB/dotfiles/zsh}'
-alias nvimrc='${EDITOR} ~/.config/nvim'
 alias ghosttyrc='${EDITOR} ~/.config/ghostty/config'
 alias starshiprc='${EDITOR} ~/GITHUB/dotfiles/starship/starship.toml'
 alias dot='cd ~/GITHUB/dotfiles'

@@ -54,7 +54,15 @@ It's fully commented — open it to read each line. The important choices:
 - **Subtitles** auto-load (`sub-auto=fuzzy`), with a readable white-on-black
   outline.
 - **Screenshots** save lossless PNGs to `~/Pictures/mpv` (default key `s`).
-- **`ytdl-format=…1080p…`** → streaming sites play at up to 1080p via yt-dlp.
+- **Streaming cache** buffers up to 256 MiB ahead and waits for roughly three
+  seconds of data before resuming after a stall.
+- **`ytdl-format=…1080p…`** → prefers up to 1080p via yt-dlp; streams with
+  unknown resolution or the fallback may exceed it.
+- **`ytdl-raw-options=no-playlist=`** → plays just the video when a link points
+  to both a video and a playlist; standalone playlist links still work.
+
+Keep yt-dlp up to date through your package manager so supported streaming
+sites continue to work.
 
 ## Handy default keys (not overridden here)
 
