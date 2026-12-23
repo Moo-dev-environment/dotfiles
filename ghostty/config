@@ -83,6 +83,7 @@ macos-secure-input-indication = true
 # Option+` opens it from any app and hides it again. The Mac asks once for
 # permission (System Settings > Privacy & Security > Accessibility).
 keybind = global:alt+backquote=toggle_quick_terminal
+keybind = super+ctrl+space=toggle_quick_terminal
 quick-terminal-size = 34%
 quick-terminal-animation-duration = 0.18
 

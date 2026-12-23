@@ -39,14 +39,17 @@ mpv --config-dir=$PWD/mpv --vo=null --ao=null --frames=1 --keep-open=no av://lav
   never ask.
 - **Closing never asks**, in Ghostty and in tmux, also when a program is still
   running. The owner wants as few interruptions as possible: add no questions.
+  In tmux, prefix u brings back what was closed last.
 - **tmux**: only Option+arrows and Option+Esc work without the prefix. Other such
   keys were removed because they get in the way of programs. Claude is not started
   again after a restart.
   The tabs are slanted, teal, one row high and show the folder. The owner chose
   this from five looks; longer names took too much space. The session name on the
-  left always stays, also with one session.
+  left always stays, also with one session. The computer name is not needed.
+  Messages are teal text on the right, so that they never cover the tabs. Tabs
+  can't be dragged with the mouse: a careless click would move them.
 - **nvim**: saving never formats a file, and nothing moves on the screen. No
   Markdown style warnings. clangd is Apple's and jdtls is from Homebrew, because
   Mason's jdtls download does not work.
 - **mpv**: a video plays with its own sound, even if a sound file with a similar
-  name lies next to it.
+  name lies next to it. The window has no title bar.

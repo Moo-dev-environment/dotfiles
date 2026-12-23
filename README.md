@@ -64,7 +64,7 @@ which is never copied here.
 
 | Keys | What they do |
 |---|---|
-| Option+\` | A terminal drops down from the top, in any app |
+| Option+\` | A terminal drops down from the top, in any app. In Ghostty also Cmd+Ctrl+Space |
 | Cmd+Z | Brings back a tab or split you just closed, still running |
 | Cmd+D, Cmd+Shift+D | Split to the right, split below |
 | Cmd+Shift+H J K L | Go to the split on the left, below, above, right |
@@ -100,12 +100,15 @@ Press Ctrl+Space, let go, then the key. **Ctrl+Space ? shows all keys.**
 | Keys | What they do |
 |---|---|
 | Ctrl+Space c | New window |
+| Ctrl+Space a | New window with Claude, in the same folder |
+| Ctrl+Space y | New window with the file manager, in the same folder |
 | Option+←, Option+→ | Go to the window on the left or right |
 | Ctrl+Space \\ and - | Split to the right, split below |
 | Ctrl+Space f | Pick a folder and open it in a new window |
 | Ctrl+Space g | Git (lazygit) on top of everything |
 | Ctrl+Space Enter | A small terminal that floats |
 | Ctrl+Space x, or Option+Esc | Close this split at once. It never asks |
+| Ctrl+Space u | Bring back what you closed last: the folder and its Claude chat |
 | Ctrl+Space d | Leave tmux. Everything keeps running: `tmux attach` |
 
 The teal tab is the open window. A green ● means that Claude is working there, a
