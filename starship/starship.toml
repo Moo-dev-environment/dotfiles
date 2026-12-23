@@ -1,32 +1,66 @@
+# ~/.config/starship.toml
+# The prompt: folder, git branch, what changed, then ❯ (a red ✗ after an error).
+# All colours are the terminal's own, so they follow the Ghostty theme.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
 add_newline = true
-command_timeout = 200
-format = "[$directory$python$git_branch$git_status]($style)$character"
+command_timeout = 1000    # milliseconds; big git projects need time
+format = "$hostname$directory$python$git_branch$git_state$git_status$jobs$cmd_duration$character"
 
 [character]
-error_symbol = "[✗](bold cyan)"
 success_symbol = "[❯](bold cyan)"
+error_symbol = "[✗](bold red)"
 
 [directory]
 truncation_length = 2
 truncation_symbol = "…/"
+style = "cyan"
+read_only = " 󰌾"
 repo_root_style = "bold cyan"
 repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+
+# Only on another computer, over ssh.
+[hostname]
+ssh_only = true
+format = "[$hostname](bold yellow) "
+
+# Only inside a Python environment. It shows the name and never starts Python.
+[python]
+format = '([\($virtualenv\)](yellow) )'
 
 [git_branch]
 format = "[$branch]($style) "
 style = "italic cyan"
 
+# In the middle of a merge or rebase.
+[git_state]
+format = '[$state( $progress_current/$progress_total)](bold yellow) '
+
+# + ready to commit   ~ changed   ? new   - deleted   » renamed   ! conflict
+# ≡ put away (stash)   ⇡ to push   ⇣ to pull   ✓ nothing to do
 [git_status]
-format     = '[$all_status]($style)'
-style      = "cyan"
-ahead      = "⇡${count} "
-diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
-behind     = "⇣${count} "
-conflicted = " "
-up_to_date = " "
-untracked  = "? "
-modified   = " "
-stashed    = ""
-staged     = ""
-renamed    = ""
-deleted    = ""
+format = '$all_status$ahead_behind'
+conflicted = "[!$count](bold red) "
+staged = "[+$count](green) "
+renamed = "[»$count](green) "
+modified = "[~$count](yellow) "
+typechanged = "[~$count](yellow) "
+deleted = "[-$count](red) "
+untracked = "[?$count](blue) "
+stashed = "[≡$count](bright-white) "
+ahead = "[⇡$count](cyan) "
+behind = "[⇣$count](cyan) "
+diverged = "[⇡$ahead_count⇣$behind_count](cyan) "
+up_to_date = "[✓](green) "
+
+# Paused or background programs (Ctrl+Z).
+[jobs]
+symbol = "✦"
+format = "[$symbol$number]($style) "
+style = "yellow"
+
+# How long the last command took, if it was 3 seconds or more.
+[cmd_duration]
+min_time = 3000
+format = "[$duration](bright-white) "
