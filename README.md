@@ -105,7 +105,7 @@ Press Ctrl+Space, let go, then the key. **Ctrl+Space ? shows all keys.**
 | Ctrl+Space f | Pick a folder and open it in a new window |
 | Ctrl+Space g | Git (lazygit) on top of everything |
 | Ctrl+Space Enter | A small terminal that floats |
-| Ctrl+Space x, or Option+Esc | Close this split. Asks only if something is running |
+| Ctrl+Space x, or Option+Esc | Close this split at once. It never asks |
 | Ctrl+Space d | Leave tmux. Everything keeps running: `tmux attach` |
 
 A green ● in a window name means that Claude is working there, a grey ○ that it

@@ -37,7 +37,8 @@ mpv --config-dir=$PWD/mpv --vo=null --ao=null --frames=1 --keep-open=no av://lav
 - **zsh**: AI tools get a plain shell without prompts, pagers or colours. The part
   at the top of `.zshenv` and `.zshrc` finds out who is asking. `rm`, `cp` and `mv`
   never ask.
-- **Ghostty**: closing never asks, because Cmd+Z brings it back.
+- **Closing never asks**, in Ghostty and in tmux, also when a program is still
+  running. The owner wants as few interruptions as possible: add no questions.
 - **tmux**: only Option+arrows and Option+Esc work without the prefix. Other such
   keys were removed because they get in the way of programs. Claude is not started
   again after a restart.
