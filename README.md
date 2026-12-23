@@ -39,7 +39,8 @@ cp -R nvim/ ~/.config/nvim/
 git clone https://github.com/tmux-plugins/tmux-resurrect ~/.config/tmux/plugins/tmux-resurrect
 ```
 
-4. Start `nvim` once and wait a few minutes. It downloads its plugins by itself.
+4. Start `nvim` once and wait a minute: it downloads its plugins by itself. When you
+   open your first file, it gets the helpers for the languages.
 5. System Settings > Keyboard > Keyboard Shortcuts > Input Sources: turn both off.
    Otherwise the Mac keeps Ctrl+Space for itself, and tmux needs it.
 6. Press Option+\` once. The Mac asks if Ghostty may listen for this key.
