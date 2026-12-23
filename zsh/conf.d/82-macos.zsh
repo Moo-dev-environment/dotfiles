@@ -1,34 +1,9 @@
 # macOS only.
 [[ $_os == macos ]] || return 0
 
-alias localip='ipconfig getifaddr en0'
-alias flushdns='sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder && echo "DNS flushed"'
-alias brewup='brew update && brew upgrade && brew cleanup && echo "Homebrew updated"'
-alias brewdump='brew bundle dump --force --file=~/GITHUB/dotfiles/Brewfile && echo "Brewfile updated"'
-alias show='open .'
-alias hide='chflags hidden'
-alias unhide='chflags nohidden'
-
-hidden() {
-  local state
-  state=$(defaults read com.apple.finder AppleShowAllFiles 2>/dev/null)
-  if [[ "$state" == "YES" || "$state" == "true" || "$state" == "1" ]]; then
-    defaults write com.apple.finder AppleShowAllFiles NO
-    echo "Hidden files: OFF"
-  else
-    defaults write com.apple.finder AppleShowAllFiles YES
-    echo "Hidden files: ON"
-  fi
-  killall Finder
-}
-ql()     { qlmanage -p "$@" &>/dev/null & }
-notify() { osascript -e "display notification \"$*\" with title \"Terminal\"" }
-
 # APFS is case-insensitive but case-preserving — `cd github` succeeds when the
 # folder is GITHUB and PWD reflects what you typed. This hook rewrites PWD to
 # the on-disk casing after every cd. Symlinks are left intact.
-# Registered BEFORE the terminal-title hook (88) so the title sees the
-# canonical PWD.
 _canonical_case_into_REPLY() {
   local path="$PWD"
   [[ "$path" != /* ]] && { REPLY="$path"; return; }

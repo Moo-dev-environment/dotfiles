@@ -7,7 +7,6 @@
 
 # Optional machine-local override files (imported by their tools when present)
 ghostty/config.local
-alacritty/config.local.toml
 
 # tmux — TPM-managed plugin checkouts
 tmux/plugins/

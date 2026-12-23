@@ -1,19 +1,8 @@
 # Completion: fpath, compinit (24h cache + background zcompile), zstyles.
 # fpath must be fully configured BEFORE compinit runs.
 
-if [[ $_os == macos && -d /opt/homebrew/share/zsh/site-functions ]]; then
-  fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
-elif [[ $_os == linux && -d /usr/share/zsh/site-functions ]]; then
-  fpath=(/usr/share/zsh/site-functions $fpath)
-fi
-
-for _zc_dir in /opt/homebrew/share/zsh-completions /usr/share/zsh/plugins/zsh-completions/src /usr/share/zsh-completions; do
-  if [[ -d "$_zc_dir" ]]; then
-    fpath=("$_zc_dir" $fpath)
-    break
-  fi
-done
-unset _zc_dir
+[[ -d /opt/homebrew/share/zsh/site-functions ]] && fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+[[ -d /opt/homebrew/share/zsh-completions ]]    && fpath=(/opt/homebrew/share/zsh-completions $fpath)
 
 autoload -Uz compinit
 ZSH_CACHE_DIR="${XDG_CACHE_HOME}/zsh"
@@ -41,13 +30,6 @@ zstyle ':completion:*' cache-path "$ZSH_CACHE_DIR"
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion::complete:*' gain-privileges 1
 zstyle ':completion:*' squeeze-slashes true
-zstyle ':completion:*:*:*:users' ignored-patterns \
-  adm amanda apache at avahi avahi-autoipd beaglidx bin cacti canna \
-  clamav daemon dbus distcache dnsmasq dovecot fax ftp games gdm \
-  gkrellmd gopher hacluster haldaemon halt hsqldb ident junkbust \
-  ldap lp mail mailman mailnull man messagebus mldonkey mysql nagios \
-  named netdump news nfsnobody nobody 'ntp|ntpd' operator pcap \
-  postfix postgres privoxy pulse pvm quagga radvd rpc rpcuser rpm \
-  rsync shutdown squid sshd sync uucp vcsa xfs '_*'
+zstyle ':completion:*:*:*:users' ignored-patterns nobody '_*'
 zstyle ':completion:*:*:*:*:files' ignored-patterns '*?.pyc' '*?.o' '*~'
 zstyle ':completion:*:cd:*' tag-order local-directories directory-stack path-directories

@@ -54,12 +54,3 @@ bindkey '^["' _double_quote_word
 
 autoload -Uz bracketed-paste-magic
 zle -N bracketed-paste bracketed-paste-magic
-
-# Called by the plugins module once history-substring-search has loaded
-# (its widgets only exist post-source).
-_bind_history_search() {
-  bindkey '^[[A' history-substring-search-up
-  bindkey '^[[B' history-substring-search-down
-  bindkey '^P'   history-substring-search-up
-  bindkey '^N'   history-substring-search-down
-}

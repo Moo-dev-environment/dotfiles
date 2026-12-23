@@ -7,9 +7,10 @@ setopt extended_glob glob_dots null_glob
 setopt extended_history hist_expire_dups_first hist_ignore_all_dups
 setopt hist_ignore_space hist_find_no_dups hist_reduce_blanks
 setopt hist_save_no_dups hist_verify append_history share_history
-setopt interactive_comments no_beep rm_star_wait prompt_subst
+setopt interactive_comments no_beep rm_star_silent prompt_subst
 setopt long_list_jobs notify no_hup no_check_jobs multios
-setopt correct no_correct_all
+# Never offer "correct 'x' to 'y'? [nyae]" — it blocks (or rewrites) agent commands.
+unsetopt correct correct_all
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=200000

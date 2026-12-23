@@ -3,7 +3,8 @@
 export LANG="en_US.UTF-8"
 [[ $_os == macos ]] && export LC_ALL="en_US.UTF-8"
 
-if command -v vim &>/dev/null; then export EDITOR=vim VISUAL=vim
+if command -v nvim &>/dev/null; then export EDITOR=nvim VISUAL=nvim
+elif command -v vim &>/dev/null; then export EDITOR=vim VISUAL=vim
 else                                    export EDITOR=vi   VISUAL=vi
 fi
 export SUDO_EDITOR="$EDITOR"
@@ -67,7 +68,3 @@ if [[ $_os == macos && -d /opt/homebrew ]]; then
   export MANPATH="/opt/homebrew/share/man:$MANPATH"
 fi
 export PATH
-
-# Toolchain env shim (rustup / uv / mise). Also sourced in .zprofile, but on
-# Linux terminal emulators start non-login shells that skip .zprofile.
-[[ -f "$HOME/.local/bin/env" ]] && source "$HOME/.local/bin/env"
