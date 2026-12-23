@@ -12,13 +12,11 @@ there for any tool you want to understand.
 
 | Tool | What it is | Docs | Live → repo link |
 |---|---|---|---|
-| **Hyprland** | Wayland compositor (the desktop itself) | [`hypr/README.md`](hypr/README.md) | `~/.config/hypr` → `hypr/` |
 | **tmux** | Terminal multiplexer (panes/sessions) | [`tmux/README.md`](tmux/README.md) | `~/.config/tmux/tmux.conf` → `tmux/tmux.conf` |
 | **Neovim** | Editor (LazyVim + CP workflow) | [`nvim/README.md`](nvim/README.md) · [`nvim/docs/`](nvim/docs/README.md) | `~/.config/nvim` → `nvim/` |
 | **bash** | Login shell on the Omarchy box | [`bash/README.md`](bash/README.md) | **copy only** — not symlinked |
 | **Ghostty** | Terminal emulator (primary on macOS) | [`ghostty/README.md`](ghostty/README.md) | `~/.config/ghostty` → `ghostty/` (macOS) |
 | **Starship** | Shell prompt | [`starship/README.md`](starship/README.md) | `~/.config/starship.toml` → `starship/starship.toml` |
-| **Fastfetch** | System-info screenshot tool | [`fastfetch/README.md`](fastfetch/README.md) | `~/.config/fastfetch` → `fastfetch/` |
 | **zsh** | Interactive shell (primary on macOS) — modular `conf.d/` config | [`zsh/README.md`](zsh/README.md) · [`zsh/REFERENCE.md`](zsh/REFERENCE.md) | `~/.zshrc` → `zsh/.zshrc`, `~/.zprofile` → `zsh/.zprofile` (macOS) |
 
 > **Not everything is symlinked.** **bash** files (`~/.bashrc`, …) are **copied**
@@ -31,8 +29,7 @@ there for any tool you want to understand.
 > are live-symlinked: **zsh** (`~/.zshrc`, `~/.zprofile`), **tmux**
 > (`~/.config/tmux/tmux.conf`), **nvim** (`~/.config/nvim`), **starship**
 > (`~/.config/starship.toml`), and **Ghostty**
-> (`~/.config/ghostty` → `ghostty/`, the macOS terminal). **fastfetch** is
-> *not* linked there — its config shells out to `omarchy-*` helpers that only exist on the Arch box.
+> (`~/.config/ghostty` → `ghostty/`, the macOS terminal).
 
 ## How the symlink model works
 
@@ -42,9 +39,9 @@ file. Each tool's README has the exact link and a **validate-after-editing**
 section. To re-create a link manually:
 
 ```sh
-# whole-dir tool (e.g. hypr):
-mv ~/.config/hypr ~/.config/hypr.backup-$(date -u +%Y%m%dT%H%M%SZ)
-ln -s ~/GITHUB/dotfiles/hypr ~/.config/hypr
+# whole-dir tool (e.g. ghostty):
+mv ~/.config/ghostty ~/.config/ghostty.backup-$(date -u +%Y%m%dT%H%M%SZ)
+ln -s ~/GITHUB/dotfiles/ghostty ~/.config/ghostty
 
 # single-file tool (e.g. tmux):
 ln -sf ~/GITHUB/dotfiles/tmux/tmux.conf ~/.config/tmux/tmux.conf
@@ -52,15 +49,6 @@ ln -sf ~/GITHUB/dotfiles/tmux/tmux.conf ~/.config/tmux/tmux.conf
 
 Backups of replaced files/dirs are parked next to the original as
 `*.backup-<UTC-timestamp>` and are **not** committed.
-
-## Theme integration
-
-Several tools (Hyprland, Neovim, fastfetch) don't hardcode
-colours — they **import the active Omarchy theme** from
-`~/.config/omarchy/current/theme/…`. Switching themes in Omarchy rewrites those
-files and the tools restyle automatically. This is why whole-directory symlinks
-matter (relative imports must keep resolving). Each tool's README notes its theme
-hook.
 
 ## Repo conventions
 

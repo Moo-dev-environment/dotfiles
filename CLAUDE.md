@@ -4,8 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Personal **Omarchy** (Arch Linux + Hyprland) dotfiles for **Hyprland,
-tmux, Neovim, Starship, fastfetch** (plus dormant **zsh** and
+Personal **Omarchy** (Arch Linux + Hyprland) dotfiles for
+**tmux, Neovim, Starship** (plus dormant **zsh** and
 reference-only **bash** configs, and **Ghostty** — the terminal on the macOS
 machine). Each tool lives in its own top-level directory
 and is **symlinked into `$HOME` / `$XDG_CONFIG_HOME`**, so editing a file in this
@@ -20,8 +20,6 @@ config wins and gets copied back into the repo.
 | Live path | Repo source | State |
 |---|---|---|
 | `~/.config/nvim` | `nvim/` | symlink (whole dir) |
-| `~/.config/hypr` | `hypr/` | symlink (whole dir) |
-| `~/.config/fastfetch` | `fastfetch/` | symlink (whole dir) |
 | `~/.config/tmux/tmux.conf` | `tmux/tmux.conf` | symlink (single file) |
 | `~/.config/starship.toml` | `starship/starship.toml` | symlink (single file) |
 | `~/.bashrc`, `~/.bash_profile`, `~/.profile`, `~/.bash_logout` | `bash/` | **copy only — NOT symlinked** |
@@ -41,8 +39,8 @@ Things to know:
 
 ```sh
 # whole-dir tool (back up the original first):
-mv ~/.config/hypr ~/.config/hypr.backup-$(date -u +%Y%m%dT%H%M%SZ)
-ln -s ~/GITHUB/dotfiles/hypr ~/.config/hypr
+mv ~/.config/ghostty ~/.config/ghostty.backup-$(date -u +%Y%m%dT%H%M%SZ)
+ln -s ~/GITHUB/dotfiles/ghostty ~/.config/ghostty
 # single-file tool:
 ln -sf ~/GITHUB/dotfiles/tmux/tmux.conf ~/.config/tmux/tmux.conf
 ```
@@ -56,8 +54,8 @@ Every tool directory has a **`README.md` documenting its config line by line**,
 how to use the tool, and a *validate-after-editing* section. **When you change a
 config, update that tool's README.** Index: top-level `README.md`.
 
-- `hypr/README.md` · `tmux/README.md` · `starship/README.md`
-- `fastfetch/README.md` · `bash/README.md` · `ghostty/README.md`
+- `tmux/README.md` · `starship/README.md`
+- `bash/README.md` · `ghostty/README.md`
 - `nvim/README.md` + `nvim/docs/` (and `nvim/CLAUDE.md` for nvim-specific guidance)
 - `zsh/README.md` + `zsh/REFERENCE.md`
 
@@ -67,10 +65,8 @@ Validate a change before declaring it safe (most don't disturb running instances
 
 | Tool | Command |
 |---|---|
-| Hyprland | `Hyprland --verify-config` (prints `config ok`); apply with `hyprctl reload` |
 | tmux | `tmux -L _check -f ~/.config/tmux/tmux.conf start-server \; kill-server` (isolated socket) |
 | Starship | `STARSHIP_CONFIG=~/.config/starship.toml starship print-config` (parse) / `starship timings` (perf) |
-| fastfetch | `fastfetch -c ~/.config/fastfetch/config.jsonc --logo none >/dev/null && echo OK` |
 | Neovim | `nvim --headless "+Lazy! sync" +qa` (plugins) / `nvim --headless "+checkhealth" +qa` |
 | bash | `bash -n ~/.bashrc && echo OK` (syntax) / `bash -ic ':'` (interactive load) |
 | Ghostty | `ghostty +validate-config` (exit 0 = clean); reload with `super+shift+r` (macOS) |
@@ -80,30 +76,16 @@ same file via symlink, but the repo path is canonical.
 
 ## Omarchy theme integration
 
-Hyprland, Neovim and fastfetch don't hardcode colours — they
-**import the active Omarchy theme** from `~/.config/omarchy/current/theme/…`.
-Switching themes in Omarchy rewrites those files and the tools restyle
-automatically. This is why several tools are symlinked **whole-directory**: a
-relative `@import` must keep resolving through the link.
+Neovim doesn't hardcode colours — it
+**imports the active Omarchy theme** from `~/.config/omarchy/current/theme/…`.
+Switching themes in Omarchy rewrites those files and it restyles
+automatically.
 
 **Never edit Omarchy's managed files** under `~/.local/share/omarchy/` or
 `~/.config/omarchy/` — they're overwritten on Omarchy update. Override them in
 *these* repo files (which are sourced/imported after the defaults).
 
 ## Architecture per tool
-
-### Hyprland (`hypr/`) — the compositor, Omarchy-layered
-
-`hyprland.conf` is the entry point: it `source`s Omarchy's defaults from
-`~/.local/share/omarchy/default/hypr/…` first, then the current theme, then *your*
-override files (`monitors`, `input`, `bindings`, `looknfeel`, `autostart`), then
-runtime toggles from `~/.local/state/omarchy/toggles/hypr/*.conf`. Order is
-load-bearing — your files win because they're sourced last. All `source` lines use
-absolute paths, so the whole-dir symlink resolves cleanly. The standard
-window/tiling/media/screenshot keybindings come from the Omarchy defaults;
-`bindings.conf` here only adds **app-launch** shortcuts. Companion daemons
-(`hypridle`, `hyprlock`, `hyprsunset`, `xdg-desktop-portal-hyprland`) read their
-config from this dir too. Full detail: `hypr/README.md`.
 
 ### tmux (`tmux/`) — minimal, plugin-free
 
@@ -129,13 +111,6 @@ its own **`nvim/CLAUDE.md`** (read it before editing nvim) and a comprehensive
 Deliberately minimal: `directory` + `git_branch` + `git_status` + `character`
 only. `command_timeout = 200` for snappiness; git-status compressed to Nerd Font
 glyphs. Detail: `starship/README.md`.
-
-### fastfetch (`fastfetch/`) — system info
-
-`config.jsonc`: Arch logo + three box-drawn panels (Hardware / Software /
-Age·Uptime·Update). Mixes built-in probes with `command` modules calling
-`omarchy-*` helpers; the "OS age" line derives install date from `stat -c %W /`.
-Detail: `fastfetch/README.md`.
 
 ### bash (`bash/`) — login shell, reference copies
 
