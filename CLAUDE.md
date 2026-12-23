@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 Personal **Omarchy** (Arch Linux + Hyprland) dotfiles for **Hyprland,
-tmux, Neovim, Alacritty, Starship, fastfetch** (plus dormant **zsh** and
+tmux, Neovim, Starship, fastfetch** (plus dormant **zsh** and
 reference-only **bash** configs, and **Ghostty** — the terminal on the macOS
 machine). Each tool lives in its own top-level directory
 and is **symlinked into `$HOME` / `$XDG_CONFIG_HOME`**, so editing a file in this
@@ -21,7 +21,6 @@ config wins and gets copied back into the repo.
 |---|---|---|
 | `~/.config/nvim` | `nvim/` | symlink (whole dir) |
 | `~/.config/hypr` | `hypr/` | symlink (whole dir) |
-| `~/.config/alacritty` | `alacritty/` | symlink (whole dir) |
 | `~/.config/fastfetch` | `fastfetch/` | symlink (whole dir) |
 | `~/.config/tmux/tmux.conf` | `tmux/tmux.conf` | symlink (single file) |
 | `~/.config/starship.toml` | `starship/starship.toml` | symlink (single file) |
@@ -58,7 +57,7 @@ how to use the tool, and a *validate-after-editing* section. **When you change a
 config, update that tool's README.** Index: top-level `README.md`.
 
 - `hypr/README.md` · `tmux/README.md` · `starship/README.md`
-- `alacritty/README.md` · `fastfetch/README.md` · `bash/README.md` · `ghostty/README.md`
+- `fastfetch/README.md` · `bash/README.md` · `ghostty/README.md`
 - `nvim/README.md` + `nvim/docs/` (and `nvim/CLAUDE.md` for nvim-specific guidance)
 - `zsh/README.md` + `zsh/REFERENCE.md`
 
@@ -70,7 +69,6 @@ Validate a change before declaring it safe (most don't disturb running instances
 |---|---|
 | Hyprland | `Hyprland --verify-config` (prints `config ok`); apply with `hyprctl reload` |
 | tmux | `tmux -L _check -f ~/.config/tmux/tmux.conf start-server \; kill-server` (isolated socket) |
-| Alacritty | `alacritty migrate --dry-run -c ~/.config/alacritty/alacritty.toml`; live-reloads on save |
 | Starship | `STARSHIP_CONFIG=~/.config/starship.toml starship print-config` (parse) / `starship timings` (perf) |
 | fastfetch | `fastfetch -c ~/.config/fastfetch/config.jsonc --logo none >/dev/null && echo OK` |
 | Neovim | `nvim --headless "+Lazy! sync" +qa` (plugins) / `nvim --headless "+checkhealth" +qa` |
@@ -82,7 +80,7 @@ same file via symlink, but the repo path is canonical.
 
 ## Omarchy theme integration
 
-Alacritty, Hyprland, Neovim and fastfetch don't hardcode colours — they
+Hyprland, Neovim and fastfetch don't hardcode colours — they
 **import the active Omarchy theme** from `~/.config/omarchy/current/theme/…`.
 Switching themes in Omarchy rewrites those files and the tools restyle
 automatically. This is why several tools are symlinked **whole-directory**: a
@@ -125,12 +123,6 @@ its own **`nvim/CLAUDE.md`** (read it before editing nvim) and a comprehensive
 **`nvim/docs/`** manual. Theme is Omarchy-driven via a gitignored
 `lua/plugins/theme.lua` symlink + `omarchy-theme-hotreload.lua`. Lua style: stylua,
 2-space indent (`nvim/stylua.toml`). Don't replace LazyVim — extend it.
-
-### Alacritty (`alacritty/`) — secondary terminal
-
-`alacritty.toml` imports the Omarchy theme (`general.import`), sets the Nerd Font,
-OSC-52 clipboard, `Shift/Ctrl+Insert` copy-paste and a `Shift+Return` → `\r`
-escape. Live-reloads on save. Detail: `alacritty/README.md`.
 
 ### Starship (`starship/`) — prompt
 

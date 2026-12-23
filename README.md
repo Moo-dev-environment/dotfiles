@@ -16,7 +16,6 @@ there for any tool you want to understand.
 | **tmux** | Terminal multiplexer (panes/sessions) | [`tmux/README.md`](tmux/README.md) | `~/.config/tmux/tmux.conf` → `tmux/tmux.conf` |
 | **Neovim** | Editor (LazyVim + CP workflow) | [`nvim/README.md`](nvim/README.md) · [`nvim/docs/`](nvim/docs/README.md) | `~/.config/nvim` → `nvim/` |
 | **bash** | Login shell on the Omarchy box | [`bash/README.md`](bash/README.md) | **copy only** — not symlinked |
-| **Alacritty** | GPU terminal emulator | [`alacritty/README.md`](alacritty/README.md) | `~/.config/alacritty` → `alacritty/` |
 | **Ghostty** | Terminal emulator (primary on macOS) | [`ghostty/README.md`](ghostty/README.md) | `~/.config/ghostty` → `ghostty/` (macOS) |
 | **Starship** | Shell prompt | [`starship/README.md`](starship/README.md) | `~/.config/starship.toml` → `starship/starship.toml` |
 | **Fastfetch** | System-info screenshot tool | [`fastfetch/README.md`](fastfetch/README.md) | `~/.config/fastfetch` → `fastfetch/` |
@@ -32,9 +31,8 @@ there for any tool you want to understand.
 > are live-symlinked: **zsh** (`~/.zshrc`, `~/.zprofile`), **tmux**
 > (`~/.config/tmux/tmux.conf`), **nvim** (`~/.config/nvim`), **starship**
 > (`~/.config/starship.toml`), and **Ghostty**
-> (`~/.config/ghostty` → `ghostty/`, the macOS terminal). **fastfetch** and
-> **alacritty** are *not* linked there — their configs shell out to `omarchy-*`
-> helpers / theme imports that only exist on the Arch box.
+> (`~/.config/ghostty` → `ghostty/`, the macOS terminal). **fastfetch** is
+> *not* linked there — its config shells out to `omarchy-*` helpers that only exist on the Arch box.
 
 ## How the symlink model works
 
@@ -57,7 +55,7 @@ Backups of replaced files/dirs are parked next to the original as
 
 ## Theme integration
 
-Several tools (Alacritty, Hyprland, Neovim, fastfetch) don't hardcode
+Several tools (Hyprland, Neovim, fastfetch) don't hardcode
 colours — they **import the active Omarchy theme** from
 `~/.config/omarchy/current/theme/…`. Switching themes in Omarchy rewrites those
 files and the tools restyle automatically. This is why whole-directory symlinks
