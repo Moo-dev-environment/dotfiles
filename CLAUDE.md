@@ -42,6 +42,8 @@ mpv --config-dir=$PWD/mpv --vo=null --ao=null --frames=1 --keep-open=no av://lav
 - **tmux**: only Option+arrows and Option+Esc work without the prefix. Other such
   keys were removed because they get in the way of programs. Claude is not started
   again after a restart.
+  The tabs are slanted, teal, one row high and show the folder. The owner chose
+  this from five looks; longer names took too much space.
 - **nvim**: saving never formats a file, and nothing moves on the screen. No
   Markdown style warnings. clangd is Apple's and jdtls is from Homebrew, because
   Mason's jdtls download does not work.
