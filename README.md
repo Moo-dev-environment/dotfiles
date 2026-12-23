@@ -109,7 +109,8 @@ Press Ctrl+Space, let go, then the key. **Ctrl+Space ? shows all keys.**
 | Ctrl+Space d | Leave tmux. Everything keeps running: `tmux attach` |
 
 A green ● in a window name means that Claude is working there, a grey ○ that it
-waits for you. All windows are saved every 10 minutes and come back after a
+waits for you. The name is the folder; what the chat is about is in the Ghostty
+title and in the window list (Ctrl+Space w). All windows are saved every 10 minutes and come back after a
 restart.
 
 ### nvim (the editor)
