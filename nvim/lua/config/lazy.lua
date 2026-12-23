@@ -1,3 +1,4 @@
+-- Downloads the plugin manager the first time, then loads LazyVim and lua/plugins.
 local path = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(path) then
   local output = vim.fn.system({
@@ -19,7 +20,12 @@ require("lazy").setup({
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     { import = "plugins" },
   },
-  install = { colorscheme = { "tokyonight", "habamax" } },
-  checker = { enabled = false },
+  install = { colorscheme = { "catppuccin-mocha", "habamax" } },
+  checker = { enabled = false }, -- update when you want to: Space l, then U
+  change_detection = { notify = false },
   rocks = { enabled = false },
+  performance = {
+    -- old built-in plugins that nothing here uses
+    rtp = { disabled_plugins = { "gzip", "tarPlugin", "tohtml", "tutor", "zipPlugin" } },
+  },
 })
