@@ -1,8 +1,0 @@
-# Global clangd config — applied to all C/C++ files without a local compile_commands.json.
-# On Arch, GCC ships <bits/stdc++.h> in the default include path, so clangd
-# resolves it natively — no extra -I needed.
-CompileFlags:
-  Add:
-    - -std=gnu++20
-    - -Wall
-    - -Wextra

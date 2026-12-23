@@ -4,8 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Personal **Omarchy** (Arch Linux + Hyprland) dotfiles for **Hyprland, Waybar,
-tmux, Neovim, Alacritty, Starship, fastfetch, clangd** (plus dormant **zsh** and
+Personal **Omarchy** (Arch Linux + Hyprland) dotfiles for **Hyprland,
+tmux, Neovim, Alacritty, Starship, fastfetch** (plus dormant **zsh** and
 reference-only **bash** configs, and **Ghostty** — the terminal on the macOS
 machine). Each tool lives in its own top-level directory
 and is **symlinked into `$HOME` / `$XDG_CONFIG_HOME`**, so editing a file in this
@@ -21,14 +21,12 @@ config wins and gets copied back into the repo.
 |---|---|---|
 | `~/.config/nvim` | `nvim/` | symlink (whole dir) |
 | `~/.config/hypr` | `hypr/` | symlink (whole dir) |
-| `~/.config/waybar` | `waybar/` | symlink (whole dir) |
 | `~/.config/alacritty` | `alacritty/` | symlink (whole dir) |
 | `~/.config/fastfetch` | `fastfetch/` | symlink (whole dir) |
 | `~/.config/tmux/tmux.conf` | `tmux/tmux.conf` | symlink (single file) |
 | `~/.config/starship.toml` | `starship/starship.toml` | symlink (single file) |
 | `~/.bashrc`, `~/.bash_profile`, `~/.profile`, `~/.bash_logout` | `bash/` | **copy only — NOT symlinked** |
 | `~/.zshrc`, `~/.zprofile` | `zsh/` | **not symlinked; zsh is dormant** (login shell is **bash**) |
-| `~/.config/clangd/config.yaml` | `clangd/config.yaml` | **not deployed** (`~/.config/clangd/` is absent) |
 | `~/.config/ghostty` | `ghostty/` | symlink (whole dir) — **macOS machine only** |
 
 Things to know:
@@ -36,9 +34,6 @@ Things to know:
   symlinked — editing `bash/` does not change the live shell. See `bash/README.md`.
 - **zsh is legacy/dormant** — the config still lives in `zsh/` but isn't linked or
   active. Don't assume edits there affect anything live.
-- **clangd's repo config isn't currently linked** into `~/.config/clangd/`. If you
-  need editor-wide clangd flags applied, the symlink has to be created; today
-  nvim's own `cpp.lua` is what passes compile flags. See `clangd/README.md`.
 - There is currently **no `bootstrap.sh`** — the symlinks were created by hand.
   A clean-checkout installer would need to be (re)written. Don't invent one
   unless asked.
@@ -62,16 +57,10 @@ Every tool directory has a **`README.md` documenting its config line by line**,
 how to use the tool, and a *validate-after-editing* section. **When you change a
 config, update that tool's README.** Index: top-level `README.md`.
 
-- `hypr/README.md` · `waybar/README.md` · `tmux/README.md` · `starship/README.md`
-- `alacritty/README.md` · `fastfetch/README.md` · `clangd/README.md` · `bash/README.md` · `ghostty/README.md`
+- `hypr/README.md` · `tmux/README.md` · `starship/README.md`
+- `alacritty/README.md` · `fastfetch/README.md` · `bash/README.md` · `ghostty/README.md`
 - `nvim/README.md` + `nvim/docs/` (and `nvim/CLAUDE.md` for nvim-specific guidance)
 - `zsh/README.md` + `zsh/REFERENCE.md`
-
-> The older top-level `docs/` (`ARCHITECTURE.md`, `CONFIGS.md`, `CUSTOMIZATION.md`,
-> `SETUP.md`, `TROUBLESHOOTING.md`) predate the Omarchy migration and are **stale**
-> — they describe a macOS-first cross-platform repo with `bootstrap.sh`,
-> `ghostty/`, `git/`, `bat/` and zsh `conf.d/` modules that no longer exist. Don't
-> trust them; prefer the per-tool READMEs.
 
 ## Validation commands
 
@@ -80,7 +69,6 @@ Validate a change before declaring it safe (most don't disturb running instances
 | Tool | Command |
 |---|---|
 | Hyprland | `Hyprland --verify-config` (prints `config ok`); apply with `hyprctl reload` |
-| Waybar | `timeout 3 waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css` (errors → stderr) |
 | tmux | `tmux -L _check -f ~/.config/tmux/tmux.conf start-server \; kill-server` (isolated socket) |
 | Alacritty | `alacritty migrate --dry-run -c ~/.config/alacritty/alacritty.toml`; live-reloads on save |
 | Starship | `STARSHIP_CONFIG=~/.config/starship.toml starship print-config` (parse) / `starship timings` (perf) |
@@ -94,11 +82,11 @@ same file via symlink, but the repo path is canonical.
 
 ## Omarchy theme integration
 
-Alacritty, Waybar, Hyprland, Neovim and fastfetch don't hardcode colours — they
+Alacritty, Hyprland, Neovim and fastfetch don't hardcode colours — they
 **import the active Omarchy theme** from `~/.config/omarchy/current/theme/…`.
 Switching themes in Omarchy rewrites those files and the tools restyle
 automatically. This is why several tools are symlinked **whole-directory**: a
-relative `@import` (e.g. `waybar/style.css`) must keep resolving through the link.
+relative `@import` must keep resolving through the link.
 
 **Never edit Omarchy's managed files** under `~/.local/share/omarchy/` or
 `~/.config/omarchy/` — they're overwritten on Omarchy update. Override them in
@@ -118,15 +106,6 @@ window/tiling/media/screenshot keybindings come from the Omarchy defaults;
 `bindings.conf` here only adds **app-launch** shortcuts. Companion daemons
 (`hypridle`, `hyprlock`, `hyprsunset`, `xdg-desktop-portal-hyprland`) read their
 config from this dir too. Full detail: `hypr/README.md`.
-
-### Waybar (`waybar/`) — status bar
-
-`config.jsonc` (modules + behaviour) and `style.css` (GTK CSS). `style.css` opens
-with a **relative** `@import "../omarchy/current/theme/waybar.css"` that resolves
-lexically through the symlink to the active theme — this is why `waybar/` is a
-whole-dir symlink. Custom modules shell out to `omarchy-*` helper scripts.
-`config.jsonc` is JSON-with-comments; CSS hot-reloads, structural changes need a
-bar restart. Detail: `waybar/README.md`.
 
 ### tmux (`tmux/`) — minimal, plugin-free
 
@@ -165,15 +144,6 @@ glyphs. Detail: `starship/README.md`.
 Age·Uptime·Update). Mixes built-in probes with `command` modules calling
 `omarchy-*` helpers; the "OS age" line derives install date from `stat -c %W /`.
 Detail: `fastfetch/README.md`.
-
-### clangd (`clangd/`) — C/C++ LSP config
-
-`config.yaml` adds `-std=gnu++20 -Wall -Wextra` for loose single-file C/C++ (no
-`compile_commands.json`). On Arch, GCC ships `<bits/stdc++.h>` natively, so **no
-`-I` is needed** (unlike macOS, which needed a shim). **Don't add `Compiler:
-g++-…`** — it breaks member-completion against the libc++ shim on the macOS side.
-Note this config is **not currently symlinked** into `~/.config/clangd/`. Detail:
-`clangd/README.md`.
 
 ### bash (`bash/`) — login shell, reference copies
 
