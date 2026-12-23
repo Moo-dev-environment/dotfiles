@@ -1,97 +1,109 @@
-# Ghostty config (macOS). Run `ghostty +show-config --default --docs | less`
-# to explore options; validate edits with `ghostty +validate-config`.
+# ~/.config/ghostty/config
+#
+# After a change press Cmd+Shift+R. To check for mistakes: ghostty +validate-config
+# All options, explained: ghostty +show-config --default --docs | less
 
-font-family               = "CaskaydiaMono Nerd Font Mono"
-font-size                 = 15
-font-thicken              = true
-font-thicken-strength     = 100
-adjust-cell-height        = 5%
+
+# ── Look ──────────────────────────────────────────────────────────────────────
+theme = Catppuccin Mocha
+# Dark title bar and menus, also when the Mac is in light mode
+window-theme = dark
+
+font-family = "CaskaydiaMono Nerd Font Mono"
+font-size = 15
+font-thicken = true
+font-thicken-strength = 100
+adjust-cell-height = 5%
 adjust-underline-position = 1
 
-background-opacity      = 0.96
-background-blur         = true
-selection-foreground    = #cad3f5
-selection-background    = #5b6078
-cursor-style            = block
-cursor-style-blink      = false
-cursor-color            = #8aadf4
-cursor-text             = #24273a
-mouse-hide-while-typing = true
-unfocused-split-fill    = #1e2030
+background-opacity = 0.96
+background-blur = true
+# Stronger colours on a Mac screen
+window-colorspace = display-p3
+
+cursor-style = block
+cursor-style-blink = false
+cursor-color = #89b4fa
+cursor-text = #1e1e2e
+selection-background = #585b70
+selection-foreground = #cdd6f4
+
+split-divider-color = #45475a
+# The splits you are not in are a little darker
+unfocused-split-fill = #11111b
 unfocused-split-opacity = 0.85
 
-# Clipboard — explicit values lock against upstream default drift
-clipboard-read     = ask
-clipboard-write    = allow
-copy-on-select     = clipboard
+
+# ── Window ────────────────────────────────────────────────────────────────────
+maximize = true
+# Always start with one fresh window
+window-save-state = never
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+resize-overlay-duration = 1s
+mouse-hide-while-typing = true
+macos-non-native-fullscreen = visible-menu
+
+# Closing never asks. If you close something by mistake, press Cmd+Z within a
+# minute: it comes back with everything in it still running.
+confirm-close-surface = false
+undo-timeout = 60s
+
+
+# ── Copy and paste ────────────────────────────────────────────────────────────
+# Selecting text copies it
+copy-on-select = clipboard
 right-click-action = copy-or-paste
+clipboard-write = allow
+# A program must ask before it reads your clipboard
+clipboard-read = ask
 
-# Window — always open maximized; never resurrect last-quit geometry
-maximize                 = true
-window-save-state        = never
-window-padding-x         = 10
-window-padding-y         = 8
-window-padding-balance   = true
-window-colorspace        = display-p3
-resize-overlay-duration  = 1s
-confirm-close-surface    = false
 
-shell-integration          = zsh
+# ── Shell ─────────────────────────────────────────────────────────────────────
+shell-integration = zsh
 shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo,path
 
-quick-terminal-size               = 34%
+# If a command ran longer than 30 seconds and you are in another window, tell me
+# when it is done.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = notify
+notify-on-command-finish-after = 30s
+
+
+# ── Mac ───────────────────────────────────────────────────────────────────────
+# The left Option key is Alt; the right one types é, ß, …
+macos-option-as-alt = left
+# Nobody can read along while you type a password
+macos-auto-secure-input = true
+macos-secure-input-indication = true
+
+
+# ── Drop-down terminal ────────────────────────────────────────────────────────
+# Option+` opens it from any app and hides it again. The Mac asks once for
+# permission (System Settings > Privacy & Security > Accessibility).
+keybind = global:alt+backquote=toggle_quick_terminal
+quick-terminal-size = 34%
 quick-terminal-animation-duration = 0.18
 
-# macOS security — kept explicit so changes are visible at review time
-macos-option-as-alt           = left
-macos-auto-secure-input       = true
-macos-secure-input-indication = true
-macos-non-native-fullscreen   = visible-menu
 
-# Keybinds — pinned defaults. Every binding below currently matches a
-# Ghostty default; keeping them explicit means a future upstream rebind
-# can't move them silently. Same defensive-lock pattern as the clipboard
-# and macOS-security blocks above. Run `ghostty +list-keybinds` for the
-# full effective set on your install.
-keybind = super+ctrl+space=toggle_quick_terminal
+# ── Keys ──────────────────────────────────────────────────────────────────────
+# Only the ones that differ from Ghostty's own. For all: ghostty +list-keybinds
 keybind = super+shift+r=reload_config
-keybind = super+comma=open_config
+keybind = super+shift+w=close_tab
 
-# Splits
-keybind = super+d=new_split:right
-keybind = super+shift+d=new_split:down
+# Splits: Cmd+D right, Cmd+Shift+D below, then Cmd+Shift and H J K L to move
 keybind = super+shift+h=goto_split:left
-keybind = super+shift+l=goto_split:right
-keybind = super+shift+k=goto_split:up
 keybind = super+shift+j=goto_split:down
+keybind = super+shift+k=goto_split:up
+keybind = super+shift+l=goto_split:right
 keybind = super+shift+z=toggle_split_zoom
 
-# Tabs
-keybind = super+shift+w=close_tab
-keybind = super+shift+bracket_right=next_tab
-keybind = super+shift+bracket_left=previous_tab
-keybind = super+1=goto_tab:1
-keybind = super+2=goto_tab:2
-keybind = super+3=goto_tab:3
-keybind = super+4=goto_tab:4
-keybind = super+5=goto_tab:5
-keybind = super+6=goto_tab:6
-keybind = super+7=goto_tab:7
-keybind = super+8=goto_tab:8
-keybind = super+9=goto_tab:9
-
-# Font size
-keybind = super+equal=increase_font_size:1
-keybind = super+minus=decrease_font_size:1
-
-keybind = super+k=clear_screen
-
-# tmux passthrough — Ghostty ships emacs-style word-jump on Option+Left/Right
-# (alt+left=esc:b / alt+right=esc:f) which swallows the keys before tmux sees
-# them. Unbind so omarchy's Alt+Left/Right window navigation reaches tmux.
-# Trade-off: no Option+Left/Right word-jump in a plain (non-tmux) shell.
+# Leave Option+Left and Option+Right to the program: they switch windows in tmux
+# and jump by word in the shell.
 keybind = alt+left=unbind
 keybind = alt+right=unbind
 
-# Machine-local overrides (optional, ? prefix = no error if missing)
+
+# Settings for this Mac only, if the file exists
 config-file = ?config.local
